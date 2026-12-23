@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+
+@theme {
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --color-plum: #2a1233;
+  --color-plum-soft: #6a5872;
+  --color-mist: #f5f1f7;
+  --color-line: #e2d9e6;
+  --color-marigold: #ffb800;
+  --color-marigold-deep: #f0a500;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; color-scheme: light; }
+  body { @apply bg-white text-plum text-[1.0625rem] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-bold leading-[1.08] text-balance; font-stretch: 112%; }
+  h1 { letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid var(--color-marigold-deep); outline-offset: 3px; }
+  button, select, summary { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-2.5 font-semibold transition-colors disabled:opacity-60; }
+  .btn-main { @apply bg-marigold text-plum hover:bg-marigold-deep; }
+  .btn-dark { @apply bg-plum text-white hover:bg-[#43204f]; }
+  .btn-line { @apply border border-plum/30 text-plum hover:border-plum; }
+  .field { @apply mt-1.5 block w-full min-h-12 rounded-lg border border-[#a897b0] bg-white px-4 py-2.5 text-plum; }
+  .link { @apply font-semibold underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-plum; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .swap { animation: swap 0.45s ease-out; }
+  @keyframes swap { from { opacity: 0; transform: translateY(14px); } }
+}
