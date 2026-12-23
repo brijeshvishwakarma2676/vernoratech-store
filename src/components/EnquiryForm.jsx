@@ -70,9 +70,9 @@ export default function EnquiryForm({ design, defaultSlug = '' }) {
       <Field id="message" label="About your business, and anything you want changed">
         <textarea {...aria('message')} rows={4} className="field" {...register('message')} />
       </Field>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="submit" className="btn btn-main flex-1"><WhatsAppIcon /> Send on WhatsApp</button>
-        <button type="button" className="btn btn-line flex-1" disabled={status === 'sending'} onClick={handleSubmit(onEmail)}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <button type="submit" className="btn btn-main flex-1 px-4 whitespace-nowrap"><WhatsAppIcon /> Send on WhatsApp</button>
+        <button type="button" className="btn btn-line flex-1 px-4 whitespace-nowrap" disabled={status === 'sending'} onClick={handleSubmit(onEmail)}>
           {status === 'sending' ? 'Sending…' : 'Send by email'}
         </button>
       </div>

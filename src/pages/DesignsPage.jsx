@@ -46,14 +46,14 @@ export default function DesignsPage() {
           </select>
         </label>
       </div>
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Type of business">
+      <div className="mt-5 flex gap-2 max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:py-1 sm:flex-wrap" role="group" aria-label="Type of business">
         {['', ...categories].map((c) => (
           <button
             key={c}
             type="button"
             aria-pressed={type === c}
             onClick={() => update('type', c)}
-            className="min-h-11 rounded-lg border border-line px-4 font-medium hover:border-plum aria-pressed:border-plum aria-pressed:bg-plum aria-pressed:text-white"
+            className="min-h-11 shrink-0 rounded-lg border border-line px-4 font-medium hover:border-plum aria-pressed:border-plum aria-pressed:bg-plum aria-pressed:text-white"
           >
             {c || 'All'}
           </button>

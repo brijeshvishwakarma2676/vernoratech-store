@@ -27,6 +27,7 @@
   .btn-dark { @apply bg-plum text-white hover:bg-[#43204f]; }
   .btn-line { @apply border border-plum/30 text-plum hover:border-plum; }
   .field { @apply mt-1.5 block w-full min-h-12 rounded-lg border border-[#a897b0] bg-white px-4 py-2.5 text-plum; }
+  .tap { @apply inline-flex min-h-11 items-center; }
   .link { @apply font-semibold underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-plum; }
 }
 

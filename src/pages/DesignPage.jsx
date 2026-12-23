@@ -17,11 +17,11 @@ export default function DesignPage() {
       <title>{`${design.name} | VernoraTech`}</title>
       <div className="bg-mist">
         <div className="wrap py-8 lg:py-12">
-          <Link to="/designs" className="link">All designs</Link>
-          <div className="mt-6 flex items-end gap-4 sm:gap-8">
+          <Link to="/designs" className="link tap">All designs</Link>
+          <div className="mt-4 flex items-end gap-3 sm:gap-8">
             <img src={design.image} alt={`${design.name} website on a computer`} width="1280" height="800" className="aspect-[16/10] w-full min-w-0 flex-1 rounded-lg object-cover object-top shadow-xl shadow-plum/15" />
             {design.mobileImage && (
-              <img src={design.mobileImage} alt={`${design.name} website on a phone`} width="390" height="780" className="w-1/5 shrink-0 rounded-lg border-2 border-plum shadow-xl shadow-plum/15 sm:rounded-2xl sm:border-4" />
+              <img src={design.mobileImage} alt={`${design.name} website on a phone`} width="390" height="780" className="w-[23%] shrink-0 sm:w-1/5 rounded-lg border-2 border-plum shadow-xl shadow-plum/15 sm:rounded-2xl sm:border-4" />
             )}
           </div>
         </div>
@@ -42,7 +42,7 @@ export default function DesignPage() {
             {design.features.map((f) => <li key={f} className="border-b border-line py-3">{f}</li>)}
           </ul>
         </div>
-        <section id="enquire" className="self-start rounded-lg border border-line p-6 sm:p-8">
+        <section id="enquire" className="min-w-0 self-start rounded-lg border border-line p-5 sm:p-8">
           <h2 className="text-3xl">I want one like this</h2>
           <p className="mt-2 mb-6 text-plum-soft">Send your details. There is nothing to pay now.</p>
           <EnquiryForm key={slug} design={design} />
@@ -51,7 +51,7 @@ export default function DesignPage() {
 
       <section className="wrap pb-20">
         <h2 className="text-3xl">More designs</h2>
-        <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 sm:max-lg:*:last:hidden lg:grid-cols-3">
           {related.map((p) => <DesignCard key={p.slug} design={p} />)}
         </div>
       </section>

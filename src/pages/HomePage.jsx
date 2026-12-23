@@ -21,10 +21,10 @@ export default function HomePage() {
       <title>VernoraTech: websites for your business</title>
       <section className="bg-marigold">
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:py-20">
-          <div>
-            <h1 className="text-[2.6rem] sm:text-6xl">
-              <label htmlFor="business">I run</label>{' '}
-              <span className="relative inline-block max-w-full">
+          <div className="min-w-0">
+            <h1 className="text-[clamp(2rem,10vw,3.75rem)] lg:text-5xl xl:text-6xl">
+              <label htmlFor="business">I run</label>
+              <span className="relative mb-2 block w-fit max-w-full">
                 <select
                   id="business"
                   value={slug}
@@ -37,7 +37,6 @@ export default function HomePage() {
                 </select>
                 <svg className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg>
               </span>
-              <br />
               Make me a website like this.
             </h1>
             <p className="mt-6 max-w-md text-lg">
@@ -48,7 +47,7 @@ export default function HomePage() {
               <Link to="/designs" className="btn btn-line">See all {products.length} designs</Link>
             </div>
           </div>
-          <Link key={slug} to={`/designs/${slug}`} className="swap group block" aria-live="polite">
+          <Link key={slug} to={`/designs/${slug}`} className="swap group block min-w-0" aria-live="polite">
             <img src={design.image} alt={`${design.name} website home page`} width="1280" height="800" fetchPriority="high" className="aspect-[16/10] w-full rounded-lg object-cover object-top shadow-[0_24px_60px_-20px_rgb(42_18_51/0.55)]" />
             <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 text-lg">
               <span className="font-bold underline-offset-4 group-hover:underline">{design.name}</span>
@@ -61,7 +60,7 @@ export default function HomePage() {
       <section className="wrap py-16 lg:py-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <h2 className="text-3xl sm:text-4xl">Websites you can start from</h2>
-          <Link to="/designs" className="link">See all designs</Link>
+          <Link to="/designs" className="link tap">See all designs</Link>
         </div>
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => <DesignCard key={p.slug} design={p} />)}
@@ -90,9 +89,9 @@ export default function HomePage() {
         </div>
         <div className="border-t border-line">
           {faqs.map(({ q, a }) => (
-            <details key={q} className="border-b border-line py-5">
-              <summary className="text-lg font-semibold">{q}</summary>
-              <p className="mt-3 max-w-prose text-plum-soft">{a}</p>
+            <details key={q} className="border-b border-line">
+              <summary className="py-5 text-lg font-semibold">{q}</summary>
+              <p className="max-w-prose pb-5 text-plum-soft">{a}</p>
             </details>
           ))}
         </div>

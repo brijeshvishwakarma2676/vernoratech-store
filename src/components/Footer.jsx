@@ -9,10 +9,10 @@ export default function Footer() {
           <p className="text-xl font-bold">{site.name}</p>
           <p className="mt-1 text-white/75">Websites for Indian businesses, built by {site.person}.</p>
         </div>
-        <ul className="flex flex-col gap-2 sm:items-end">
-          <li><Link to="/designs" className="hover:underline">See all designs</Link></li>
-          <li><a href={`tel:+${site.whatsapp}`} className="hover:underline">{site.phoneLabel}</a></li>
-          <li><a href={`mailto:${site.email}`} className="break-all hover:underline">{site.email}</a></li>
+        <ul className="flex flex-col sm:items-end">
+          <li><Link to="/designs" className="tap hover:underline">See all designs</Link></li>
+          <li><a href={`tel:+${site.whatsapp}`} className="tap hover:underline">{site.phoneLabel}</a></li>
+          <li><a href={`mailto:${site.email}`} className="tap break-all hover:underline">{site.email}</a></li>
         </ul>
       </div>
     </footer>
