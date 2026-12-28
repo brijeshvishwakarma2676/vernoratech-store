@@ -1,9 +1,20 @@
 export const site = {
   name: 'VernoraTech',
   person: 'Brijesh',
+  tagline: 'Technology built around your business.',
+  phones: [
+    { number: '+91 96996 42659', use: 'WhatsApp & call' },
+    { number: '+91 87674 25955', use: 'Call only' },
+  ],
+  // All WhatsApp buttons and enquiries open a chat with this number.
   whatsapp: '919699642659',
-  phoneLabel: '+91 96996 42659',
-  email: 'brijesh.vishwakarma2676@gmail.com',
+  email: 'vernoratech@gmail.com',
+  services: [
+    'Web & Mobile Applications',
+    'Custom Software Development',
+    'API Integration & Automation',
+    'Cloud & Digital Services',
+  ],
 }
 
 export const faqs = [

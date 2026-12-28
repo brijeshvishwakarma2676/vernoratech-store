@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom'
 import EnquiryForm from '../components/EnquiryForm.jsx'
 import { getProduct } from '../data/products.js'
 import { site } from '../data/site.js'
+import { telLink } from '../lib/enquiry.js'
 
 export default function ContactPage() {
   const [params] = useSearchParams()
@@ -11,15 +12,32 @@ export default function ContactPage() {
     <div className="wrap grid gap-12 py-12 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-20">
       <title>Send an enquiry | VernoraTech</title>
       <div>
-        <h1 className="text-4xl sm:text-5xl">Tell us what you want built</h1>
-        <p className="mt-5 max-w-md text-lg">Fill in the form, or contact {site.person} directly.</p>
+        <p className="kicker mb-4">
+          <span className="burst" />
+          Project enquiry
+        </p>
+        <h1 className="text-5xl sm:text-6xl">Let’s plan your website</h1>
+        <p className="mt-5 max-w-md text-lg">
+          Choose a design or describe your idea. You can also call or email{' '}
+          {site.person} directly.
+        </p>
         <ul className="mt-6 grid gap-1">
-          <li><a className="link tap" href={`tel:+${site.whatsapp}`}>{site.phoneLabel}</a></li>
-          <li><a className="link tap break-all" href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.phones.map(({ number, use }) => (
+            <li key={number}>
+              <a className="link tap" href={telLink(number)}>
+                {number}
+              </a>
+              <span className="ml-3 text-sm text-navy-soft">{use}</span>
+            </li>
+          ))}
+          <li>
+            <a className="link tap break-all" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </li>
         </ul>
-        {design && <img src={design.image} alt={`${design.name} website home page`} width="1280" height="800" className="mt-10 rounded-lg border border-line max-lg:hidden" />}
       </div>
-      <div className="min-w-0 self-start rounded-lg border border-line p-5 sm:p-8">
+      <div className="min-w-0 self-start panel border border-line p-5 sm:p-8">
         <EnquiryForm key={design?.slug} defaultSlug={design?.slug} />
       </div>
     </div>
